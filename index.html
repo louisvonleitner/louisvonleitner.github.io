@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louis von Leitner — Data Scientist</title>
+  <meta name="description" content="Louis von Leitner — Data Scientist in Munich. Machine learning research, MLOps and DevOps." />
+  <meta property="og:title" content="Louis von Leitner — Data Scientist" />
+  <meta property="og:description" content="Machine learning research, MLOps and DevOps." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23b9c8b4'/><text x='50' y='66' font-family='Georgia,serif' font-style='italic' font-size='52' text-anchor='middle' fill='%232a2a33'>L</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="Back to top">L<span>v</span>L</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+    </nav>
+    <button class="theme-toggle" aria-label="Toggle dark mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero">
+      <div class="blobs" aria-hidden="true">
+        <span class="blob blob--sage"></span>
+        <span class="blob blob--rose"></span>
+        <span class="blob blob--lavender"></span>
+        <span class="blob blob--sky"></span>
+      </div>
+
+      <div class="hero__inner">
+        <p class="eyebrow hero__line" style="--d:0">
+          <span class="dot"></span> Munich, Germany
+        </p>
+        <h1 class="hero__title">
+          <span class="hero__line" style="--d:1">Louis</span>
+          <span class="hero__line" style="--d:2"><em>von Leitner</em></span>
+        </h1>
+        <p class="hero__role hero__line" style="--d:3">
+          Data Scientist working on
+          <span class="rotator" aria-live="polite"><span class="rotator__word">scaling laws</span></span>
+        </p>
+        <div class="hero__cta hero__line" style="--d:4">
+          <a class="btn btn--solid" href="#research">See my work</a>
+          <a class="btn btn--ghost" href="mailto:louis@vonleitner.de">Get in touch</a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ───────────── About ───────────── -->
+    <section id="about" class="section">
+      <div class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2>About</h2>
+      </div>
+      <div class="about">
+        <p class="about__lead reveal">
+          I studied <em>Mathematical Data Science</em> in Göttingen and build things at the intersection of
+          Machine Learning Research and the Infrastructure that makes it run.
+        </p>
+        <p class="reveal">
+          My research has taken me from hyperparameter transfer for large models to the flight dynamics of geese —
+          including a research exchange at Tohoku University in Sendai. Now I work as a DevOps engineer,
+          automating pipelines and managing Kubernetes Clusters.
+        </p>
+
+        <dl class="glance reveal">
+          <div><dt>Now</dt><dd>DevOps Engineer at Sørensen Consulting</dd></div>
+          <div><dt>Studied</dt><dd>B.Sc. Mathematical Data Science, Göttingen</dd></div>
+          <div><dt>Research</dt><dd>Ecker Lab, Göttingen · Hayakawa Lab, Sendai</dd></div>
+          <div><dt>Languages</dt><dd>German, English, French</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────── Research ───────────── -->
+    <section id="research" class="section">
+      <div class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2>Research &amp; Talks</h2>
+      </div>
+
+      <div class="cards cards--2">
+        <article class="card card--lavender reveal">
+          <div class="card__meta"><span class="tag">Bachelor's Thesis · Ecker Lab</span><span>May — Sep 2026</span></div>
+          <h3>Optimizing the use of µTransfer</h3>
+          <p>Achieved <strong>7× shorter</strong> proxy-model training time for accurate µTransfer by using the Chinchilla training horizon.</p>
+          <ul class="card__list">
+            <li>Trained 300M-parameter transformers on the billion-token C4 dataset in <strong>22 min instead of 68 h</strong> per run.</li>
+            <li>Built a distributed experiment pipeline: data preprocessing on CPUs, FSDP training on GPUs.</li>
+            <li>Turned a working prototype into a scientifically rigorous experiment pipeline.</li>
+          </ul>
+          <ul class="chips"><li>Scaling laws</li><li>µTransfer</li><li>Transformers</li><li>FSDP</li></ul>
+        </article>
+
+        <article class="card card--sage reveal">
+          <div class="card__meta"><span class="tag">Talk @ ABS 2026 · Cincinnati</span><span>Oct 2025 — Feb 2026</span></div>
+          <h3>How can geese keep V-formations stable?</h3>
+          <p>Geese fly based on their <strong>4 front neighbours</strong>, which I found by analysing the accuracy of XGBoost models with SHAP.</p>
+          <ul class="card__list">
+            <li>Designed a novel metric that quantifies chaos in geese flocks <strong>5.7× more accurately</strong> than the state of the art.</li>
+            <li>Compared DNNs, CNNs, Transformers and gradient-boosted trees on a GPU cluster.</li>
+            <li>Led the project at Hayakawa Lab, Tohoku University, with monthly seminar talks and weekly professor meetings.</li>
+          </ul>
+          <ul class="chips"><li>XGBoost</li><li>SHAP</li><li>Deep learning</li><li>Collective behaviour</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Experience ───────────── -->
+    <section id="experience" class="section">
+      <div class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2>Experience &amp; Education</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <div class="timeline__date">Oct 2026 — Present</div>
+          <div class="timeline__body">
+            <h3>DevOps Engineer</h3>
+            <p class="timeline__where">Sørensen Consulting GmbH · Göttingen</p>
+            <ul>
+              <li>Saved 4–6 hours of work per week by automating security patches with GitLab pipelines.</li>
+              <li>Enabled Kubernetes cluster monitoring with dashboards visualising 100,000 logs per hour.</li>
+              <li>Halved the attack surface of deployments (60 → 30 packages) by designing a revised Docker base image serving 30 services.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <div class="timeline__date">Aug — Sep 2026</div>
+          <div class="timeline__body">
+            <h3>DevOps Intern</h3>
+            <p class="timeline__where">Sørensen Consulting GmbH · Göttingen</p>
+            <ul>
+              <li>Took ownership of a customer infrastructure task and deployed the solution to production with Terraform.</li>
+              <li>Proposed, discussed and documented engineering decisions with senior engineers to meet all customer requirements.</li>
+              <li>Built an end-to-end DevOps pipeline from development through CI/CD to production.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item timeline__item--edu reveal">
+          <div class="timeline__date">Aug 2023 — Sep 2026</div>
+          <div class="timeline__body">
+            <h3>B.Sc. Mathematical Data Science</h3>
+            <p class="timeline__where">Georg-August-Universität · Göttingen</p>
+            <p>Grade average 1.9. Research projects, one presented at a conference; publication in preparation.</p>
+          </div>
+        </li>
+        <li class="timeline__item timeline__item--edu reveal">
+          <div class="timeline__date">Oct 2025 — Feb 2026</div>
+          <div class="timeline__body">
+            <h3>Research Exchange</h3>
+            <p class="timeline__where">Tohoku University · Sendai, Japan</p>
+            <p>Research Training Program in Data Science and AI. JASSO scholarship holder.</p>
+          </div>
+        </li>
+        <li class="timeline__item timeline__item--other reveal">
+          <div class="timeline__date">Sep 2021 — May 2022</div>
+          <div class="timeline__body">
+            <h3>Founder</h3>
+            <p class="timeline__where">Elderly care service</p>
+            <p>Founded and managed an elderly care service.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ───────────── Projects ───────────── -->
+    <section id="projects" class="section">
+      <div class="section__head reveal">
+        <span class="section__num">04</span>
+        <h2>Projects</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card card--feature card--rose reveal">
+          <div class="card__meta"><span class="tag">Project Lead &amp; Developer</span><span>Oct 2026 — Present</span></div>
+          <h3>MCP server for AWO &amp; Caritas</h3>
+          <p>A Model Context Protocol server built for welfare organisations, letting language models work with their data through 19 purpose-built tools, reaching <strong>91% tool-calling accuracy</strong> with qwen2.5:7b on 40 test queries.</p>
+          <ul class="chips"><li>MCP</li><li>LLM tooling</li><li>Python</li><li>Evaluation</li></ul>
+        </article>
+
+        <article class="card card--feature card--sky reveal">
+          <div class="card__meta"><span class="tag">Göttingen University × Bayerischer Wald</span><span>Mar 2025 — Sep 2026</span></div>
+          <h3>Parallelising a forest simulation</h3>
+          <p>Made a forest simulation fast enough for efficient generation of real-world research data: a <strong>90× speedup</strong> (62 min → 41 s) on 90 processes.</p>
+          <ul class="card__list">
+            <li>Optimised parallelisation with mpi4py and found bottlenecks with the Score-P and Vampir profilers.</li>
+            <li>Iterated quickly with a statistician and a biologist, from prototype to open-source software.</li>
+          </ul>
+          <a class="card__link" href="https://gitlab.gwdg.de/hay/estimator-modelling" target="_blank" rel="noopener">View on GitLab ↗</a>
+          <ul class="chips"><li>Python</li><li>mpi4py</li><li>HPC</li><li>Profiling</li></ul>
+        </article>
+        <!-- Add more projects by copying an <article class="card ..."> block.
+             Colour variants: card--sage, card--rose, card--lavender, card--sky -->
+      </div>
+    </section>
+
+    <!-- ───────────── Skills ───────────── -->
+    <section id="skills" class="section">
+      <div class="section__head reveal">
+        <span class="section__num">05</span>
+        <h2>Toolbox</h2>
+      </div>
+
+      <div class="skills">
+        <div class="skill reveal">
+          <h3>ML &amp; AI</h3>
+          <ul class="chips"><li>PyTorch</li><li>JAX / Flax</li><li>scikit-learn</li><li>XGBoost</li><li>Hugging Face</li><li>SHAP</li><li>FSDP</li><li>W&amp;B</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3>Statistics &amp; Methods</h3>
+          <ul class="chips"><li>Dimensionality reduction</li><li>Time series</li><li>Random matrix theory</li><li>Bayesian methods</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3>Programming &amp; Data</h3>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>Java</li><li>Bash</li><li>pandas</li><li>NumPy</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3>Infrastructure &amp; MLOps</h3>
+          <ul class="chips"><li>Kubernetes</li><li>Docker</li><li>Azure</li><li>Terraform</li><li>GitLab CI/CD</li><li>Git</li><li>Slurm</li><li>mpi4py</li><li>Score-P / Vampir</li></ul>
+        </div>
+        <div class="skill reveal">
+          <h3>Languages</h3>
+          <ul class="chips"><li>German · native</li><li>English · C1</li><li>French · B2</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Writing ───────────── -->
+    <section id="writing" class="section">
+      <div class="section__head reveal">
+        <span class="section__num">06</span>
+        <h2>Writing</h2>
+      </div>
+
+      <ul class="posts">
+        <!-- Add an article: copy articles/template.html, then add a list item like this:
+        <li class="post reveal">
+          <a href="articles/my-article.html">
+            <time datetime="2027-01-15">Jan 2027</time>
+            <span class="post__title">My article title</span>
+            <span class="post__arrow">→</span>
+          </a>
+        </li>
+        -->
+        <li class="post post--empty reveal">
+          <span>Articles on scaling laws, MLOps and whatever else I'm curious about — coming soon.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section id="contact" class="section contact">
+      <p class="eyebrow reveal">Say hello</p>
+      <h2 class="contact__title reveal">Let's build something.</h2>
+      <a class="contact__mail reveal" href="mailto:louis@vonleitner.de">louis@vonleitner.de</a>
+      <div class="socials reveal">
+        <a href="https://github.com/louisvonleitner" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="http://www.linkedin.com/in/louis-von-leitner" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Louis von Leitner</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
