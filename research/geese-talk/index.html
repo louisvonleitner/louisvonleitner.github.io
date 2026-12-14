@@ -82,13 +82,14 @@
     </div>
 
     <!-- ───────────── Slide viewer ───────────── -->
-    <section class="slides reveal" aria-label="Slides" data-pattern="slides/{n}.webp" data-count="57">
+    <section class="slides reveal" aria-label="Slides" data-src="slides.pdf">
       <div class="slides__head">
         <h2>Slides <span class="slides__sub">Group Dynamics in V-shaped Geese Flocks · 57 slides</span></h2>
       </div>
 
       <div class="slides__stage" tabindex="0" aria-roledescription="slide viewer">
-        <img class="slides__img" src="slides/01.webp" alt="Slide 1 of 57" width="1920" height="1080" draggable="false" />
+        <canvas class="slides__canvas" aria-label="Current slide"></canvas>
+        <div class="slides__loading">Loading slides…</div>
         <button class="slides__nav slides__nav--prev" aria-label="Previous slide">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
@@ -114,6 +115,6 @@
   </footer>
 
   <script src="../../assets/js/main.js"></script>
-  <script src="../../assets/js/slides.js"></script>
+  <script type="module" src="../../assets/js/slides.js"></script>
 </body>
 </html>

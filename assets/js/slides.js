@@ -1,66 +1,83 @@
-// Image-based slide viewer. Usage:
-// <section class="slides" data-pattern="slides/{n}.webp" data-count="57"> … markup from research/geese-talk/index.html … </section>
-// {n} is replaced with the zero-padded slide number (01, 02, …).
+// PDF slide viewer built on pdf.js. Usage:
+// <section class="slides" data-src="slides.pdf"> … markup from research/geese-talk/index.html … </section>
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs';
 
-document.querySelectorAll('.slides[data-pattern]').forEach(initViewer);
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
 
-function initViewer(root) {
+document.querySelectorAll('.slides[data-src]').forEach(initViewer);
+
+async function initViewer(root) {
   const stage = root.querySelector('.slides__stage');
-  const img = root.querySelector('.slides__img');
+  const canvas = root.querySelector('.slides__canvas');
+  const loading = root.querySelector('.slides__loading');
   const count = root.querySelector('.slides__count');
   const track = root.querySelector('.slides__track');
   const fill = root.querySelector('.slides__fill');
   const prev = root.querySelector('.slides__nav--prev');
   const next = root.querySelector('.slides__nav--next');
   const fsBtn = root.querySelector('.slides__fs');
+  const ctx = canvas.getContext('2d');
 
-  const total = Number(root.dataset.count);
-  const pad = String(total).length < 2 ? 2 : String(total).length;
-  const src = (n) => root.dataset.pattern.replace('{n}', String(n).padStart(pad, '0'));
-  const cache = new Map();
-  const preload = (n) => {
-    if (n < 1 || n > total || cache.has(n)) return;
-    const im = new Image();
-    im.src = src(n);
-    cache.set(n, im);
-  };
-
+  let pdf;
   let current = 1;
+  let renderTask = null;
+  let direction = 0;
 
-  function show(n, direction = 0) {
-    preload(n);
-    const im = cache.get(n);
-    const swap = () => {
-      if (n !== current) return; // user already moved on
-      img.classList.remove('is-in');
-      img.style.setProperty('--dir', direction);
-      img.src = im.src;
-      img.alt = `Slide ${n} of ${total}`;
-      void img.offsetWidth;
-      img.classList.add('is-in');
-    };
-    im.complete ? swap() : im.addEventListener('load', swap, { once: true });
+  try {
+    pdf = await pdfjsLib.getDocument(root.dataset.src).promise;
+  } catch (err) {
+    loading.innerHTML = 'Could not load the slides. <a href="' + root.dataset.src + '">Open the PDF</a> instead.';
+    console.error(err);
+    return;
+  }
+  loading.hidden = true;
 
-    count.textContent = `${n} / ${total}`;
-    fill.style.transform = `scaleX(${n / total})`;
+  // Use the first page's aspect ratio for the stage so the layout doesn't jump
+  const first = await pdf.getPage(1);
+  const vp0 = first.getViewport({ scale: 1 });
+  stage.style.aspectRatio = `${vp0.width} / ${vp0.height}`;
+
+  async function render(n) {
+    const page = await pdf.getPage(n);
+    const base = page.getViewport({ scale: 1 });
+    const box = stage.getBoundingClientRect();
+    const scale = Math.min(box.width / base.width, box.height / base.height) * (window.devicePixelRatio || 1);
+    const vp = page.getViewport({ scale });
+
+    if (renderTask) renderTask.cancel();
+    // draw offscreen, then swap, so the transition never shows a half-drawn slide
+    const off = document.createElement('canvas');
+    off.width = vp.width;
+    off.height = vp.height;
+    renderTask = page.render({ canvasContext: off.getContext('2d'), viewport: vp });
+    try { await renderTask.promise; } catch { return; }
+    renderTask = null;
+
+    canvas.classList.remove('is-in');
+    canvas.style.setProperty('--dir', direction);
+    canvas.width = off.width;
+    canvas.height = off.height;
+    ctx.drawImage(off, 0, 0);
+    void canvas.offsetWidth;
+    canvas.classList.add('is-in');
+
+    count.textContent = `${n} / ${pdf.numPages}`;
+    fill.style.transform = `scaleX(${n / pdf.numPages})`;
     track.setAttribute('aria-valuenow', n);
+    track.setAttribute('aria-valuemin', 1);
+    track.setAttribute('aria-valuemax', pdf.numPages);
     prev.disabled = n === 1;
-    next.disabled = n === total;
-    preload(n + 1);
-    preload(n + 2);
-    preload(n - 1);
+    next.disabled = n === pdf.numPages;
   }
 
   function go(n) {
-    n = Math.max(1, Math.min(total, n));
+    n = Math.max(1, Math.min(pdf.numPages, n));
     if (n === current) return;
-    const direction = n > current ? 1 : -1;
+    direction = n > current ? 1 : -1;
     current = n;
-    show(current, direction);
+    render(current);
   }
-
-  track.setAttribute('aria-valuemin', 1);
-  track.setAttribute('aria-valuemax', total);
 
   prev.addEventListener('click', () => go(current - 1));
   next.addEventListener('click', () => go(current + 1));
@@ -72,7 +89,7 @@ function initViewer(root) {
 
   // No right-click "save image" or dragging the slide out
   stage.addEventListener('contextmenu', (e) => e.preventDefault());
-  img.addEventListener('dragstart', (e) => e.preventDefault());
+  canvas.addEventListener('dragstart', (e) => e.preventDefault());
 
   // Keyboard: arrows work whenever the viewer is mostly on screen
   let inView = false;
@@ -83,7 +100,7 @@ function initViewer(root) {
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && document.fullscreenElement)) { e.preventDefault(); go(current + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
     if (e.key === 'Home') go(1);
-    if (e.key === 'End') go(total);
+    if (e.key === 'End') go(pdf.numPages);
   });
 
   // Swipe
@@ -99,7 +116,7 @@ function initViewer(root) {
   // Click or drag on the progress bar to jump
   const seek = (clientX) => {
     const r = track.getBoundingClientRect();
-    go(Math.ceil(((clientX - r.left) / r.width) * total) || 1);
+    go(Math.ceil(((clientX - r.left) / r.width) * pdf.numPages) || 1);
   };
   track.addEventListener('pointerdown', (e) => {
     seek(e.clientX);
@@ -115,7 +132,12 @@ function initViewer(root) {
   });
   document.addEventListener('fullscreenchange', () => {
     root.classList.toggle('is-fullscreen', document.fullscreenElement === root);
+    render(current);
   });
 
-  show(1);
+  // Re-render sharply after resizing
+  let t;
+  new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => render(current), 150); }).observe(stage);
+
+  render(current);
 }

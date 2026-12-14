@@ -767,8 +767,10 @@ p { margin: 0 0 1em; }
   outline: none;
 }
 .slides__stage:focus-visible { box-shadow: 0 0 0 3px var(--lavender); }
-.slides__img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
-.slides__img.is-in { animation: slideIn 0.5s var(--ease); }
+.slides__canvas { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-touch-callout: none; }
+.slides__canvas.is-in { animation: slideIn 0.5s var(--ease); }
+.slides__loading { position: absolute; color: var(--ink-faint); font-size: 0.95rem; }
+.slides__loading a { text-decoration: underline; }
 @keyframes slideIn { from { opacity: 0; transform: translateX(calc(var(--dir, 0) * 24px)); } }
 
 .slides__nav {
